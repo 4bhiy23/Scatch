@@ -15,7 +15,8 @@ module.exports.registerUser = function(req, res){
 
                     const token = generateToken(user)
                     res.cookie("token", token)
-                    res.send("User created successfully ^_^")
+                    // res.send("User created successfully ^_^")
+                    // res.redirect("/shop")
                 }
             })
         })
@@ -33,10 +34,16 @@ module.exports.loginUser = async function(req , res){
         if (result) {
             const token = generateToken(user)
             res.cookie("token", token)
-            res.send("You are logged in (Token is set)")
+            return res.redirect("/shop")
         }
         else {
-            return res.send("User does not exist")
+            req.flash("err", "Invalid email or password");
+            return res.redirect("/");
         }
     })
+}
+
+module.exports.logout = (req , res) => {
+    res.cookie("token", "")
+    return res.redirect("/")
 }
